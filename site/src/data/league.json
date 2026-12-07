@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-05T23:57:32.4039637Z",
+  "generated_at_utc": "2026-12-07T23:14:07.9051135Z",
   "league_name": "The League",
   "current_edition": {
     "season": 2026,
@@ -78775,6 +78775,13 @@
       "kind": "weekly-preview",
       "path": "recaps/2026/week-13-preview.md",
       "title": "Week 13 Preview: Three Weeks, One Cut Line"
+    },
+    {
+      "season": 2026,
+      "week": 13,
+      "kind": "monday-watch",
+      "path": "recaps/2026/week-13-what-to-watch.md",
+      "title": "Week 13 Monday Watch: Jake Wins by 0.68, Michael Watches the Door"
     }
   ],
   "draft": {
