@@ -6,7 +6,7 @@ _The League, 2026. Filed October 27. Week 7 ran October 22-26; fantasy results a
 
 Unstoppable Farce finished the circuit **7-0**, with **191.86** against Travon. Brian reached **6-1** with his fourth consecutive win. Devin reclaimed the weekly scoring crown at **205.56**, and Eric's third straight victory moved him into fourth.
 
-There was very little late drama to distribute. The four highest-scoring teams all won, the closest margin was **38.68**, and the average winning margin was **67.31**. Week 7 delivered four separate notices that the meeting could have been an email.
+There was very little late drama to distribute. The four highest-scoring teams all won, the closest margin was **37.68**, and the average winning margin was **67.06**. Week 7 delivered four separate notices that the meeting could have been an email.
 
 ## The Final Card
 
@@ -15,7 +15,7 @@ There was very little late drama to distribute. The four highest-scoring teams a
 | Amon Another level | 205.56-110.34 | Broken leg broken team | 95.22 |
 | Tri-Lams | 193.28-124.70 | Early and out of hope | 68.58 |
 | Unstoppable Farce | 191.86-125.12 | Von | 66.74 |
-| Boutte on Sunday | 186.10-147.42 | Crazy J's Bed & Breakfast | 38.68 |
+| Boutte on Sunday | 186.10-148.42 | Crazy J's Bed & Breakfast | 37.68 |
 
 ## Brian vs Dave: The Quarterbacks Showed Up. The Upset Didn't.
 
@@ -61,11 +61,11 @@ Monday offered no recovery. Devin added **4.80** from Dallas Goedert; Ferguson s
 
 ## Eric vs Jake: A Returning Cast, an Occupied Win Column
 
-**Eric 186.10, Jake 147.42. Eric reaches 4-3; Jake falls to 0-7.**
+**Eric 186.10, Jake 148.42. Eric reaches 4-3; Jake falls to 0-7.**
 
 Joe Burrow returned from his bye with **28.88**, and Jameson Williams brought **21.10**. Tre Tucker's **16.30** and Blake Corum's **16.10** helped turn Eric's returning headliners into a third consecutive win.
 
-Luther Burden led Jake with **19.70**, followed by Kyler Murray's **13.90**, Puka Nacua's **13.80**, and Ashton Jeanty's **13.60**. Bo Nix scored **26.28** on the bench, **20.86** more than starter Bryce Young. That was a meaningful opportunity cost, though the single swap still leaves Eric ahead by **17.82**.
+Luther Burden led Jake with **19.70**, followed by Kyler Murray's **13.90**, Puka Nacua's **13.80**, and Ashton Jeanty's **13.60**. Bo Nix scored **26.28** on the bench, **20.86** more than starter Bryce Young. That was a meaningful opportunity cost, though the single swap still leaves Eric ahead by **16.82**.
 
 Jake entered Monday **51.78** behind with Barkley left. Saquon returned, scored **13.10**, and left with a back problem. NBC Sports Philadelphia's postgame interview provides the important distinction: Barkley said his hamstring came through well, but his back locked up. His Week 8 availability remains unresolved.
 
@@ -80,17 +80,17 @@ Every team has now faced all seven opponents exactly once. Comparing each weekly
 | 1 | Rob | 7-0 | 1462.06 | 1114.80 | 42-7 |
 | 2 | Brian | 6-1 | 1283.54 | 1055.98 | 29-20 |
 | 3 | Devin | 5-2 | 1362.80 | 1081.38 | 37-12 |
-| 4 | Eric | 4-3 | 1212.92 | 1241.66 | 22-27 |
+| 4 | Eric | 4-3 | 1212.92 | 1242.66 | 22-27 |
 | 5 | Dave | 3-4 | 1158.20 | 1236.10 | 19-30 |
 | 6 | Michael | 2-5 | 1152.32 | 1296.18 | 21-28 |
 | 7 | Travon | 1-6 | 1055.56 | 1273.94 | 16-33 |
-| 8 | Jake | 0-7 | 994.72 | 1382.08 | 10-39 |
+| 8 | Jake | 0-7 | 995.72 | 1382.08 | 10-39 |
 
 **Rob's lead survives the inspection.** He leads Devin in total scoring by **99.26** and has beaten six or more weekly scores five times. His **208.87-point average** sets the pace.
 
 **Brian has made excellent use of the draw.** His 29-20 all-play record sits behind Devin's 37-12, but he owns the extra real win and their head-to-head result. He has allowed the fewest points, **1055.98**, while scoring the third-most. Four straight wins still require four actual winning lineups; Brian has supplied them.
 
-**Jake's schedule has added insult to a genuine scoring problem.** His opponents average **197.44**, the league's toughest points-against draw, while his own **142.10** average ranks last. He would have won ten of forty-nine weekly comparisons. He has received zero wins from the seven that counted.
+**Jake's schedule has added insult to a genuine scoring problem.** His opponents average **197.44**, the league's toughest points-against draw, while his own **142.25** average ranks last. He would have won ten of forty-nine weekly comparisons. He has received zero wins from the seven that counted.
 
 Eric passes Dave into fourth. Michael sits one win behind Dave, with only **5.88** separating their points-for totals. The second lap starts with useful distinctions between the teams the standings have placed next to each other.
 
@@ -114,7 +114,7 @@ The retrospective injury report covers **231 of 241** Week 7 rostered players. C
 | Dave | Brian won by 68.58 | Wrong. The quarterback solution worked; Brian's depth overwhelmed the rest. |
 | Rob | Rob won by 66.74 | Right. The replacement structure kept the unbeaten run intact. |
 | Devin | Devin won by 95.22 | Right. My closest call became the week's largest margin. |
-| Eric | Eric won by 38.68 | Right. Burrow and Jameson Williams made their return count. |
+| Eric | Eric won by 37.68 | Right. Burrow and Jameson Williams made their return count. |
 
 The [original preview](/sleeper/2026/week-07-preview/) and [Monday watch](/sleeper/2026/week-07-what-to-watch/) now have their answers. Next comes the [Week 8 rematch card](/sleeper/2026/week-08-preview/).
 

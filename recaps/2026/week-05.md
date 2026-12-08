@@ -17,7 +17,7 @@ Depth becomes the story as bye weeks pull established scorers out of lineups. Ro
 
 Drake Maye led The League with **39.46 points**, and Jaylen Warren added **30.80** to Rob’s weekly high. Maye gives the recent waiver activity real weight: Rob claimed him after Michael dropped him, left his **26.16** on the bench in Week 4, then started him for this eruption. Unstoppable Farce also leads the power rankings, backed by a **233.08-point average over the last three weeks**. Rob’s five-game winning streak has serious scoring muscle behind it.
 
-Brian reached **4-1** behind Bucky Irving’s **29.50**, surviving CeeDee Lamb’s **0.90** against an 18.8-point projection. Devin also sits at **4-1**, holding second place after a third consecutive win. He beat Dave **187.84–170.10**, the closest game of the week at **17.74 points**. Josh Allen’s **30.50** kept Dave competitive, but Early and out of hope remains fourth with Eric immediately below in the playoff chase. The power rankings hold steady; Michael and Travon supplied the week’s standings movement.
+Brian reached **4-1** behind Bucky Irving’s **29.50**, surviving CeeDee Lamb’s **0.90** against an 18.8-point projection. Devin also sits at **4-1**, holding second place after a third consecutive win. He beat Dave **188.84–170.10**, the closest game of the week at **18.74 points**. Josh Allen’s **30.50** kept Dave competitive, but Early and out of hope remains fourth with Eric immediately below in the playoff chase. The power rankings hold steady; Michael and Travon supplied the week’s standings movement.
 
 Kyle Pitts produced the largest weekly return among the supplied waiver additions at **10.20 points** after Rob dropped Rashod Bateman to acquire him. Pitts figures among Rob’s projected Week 6 replacements, giving the move immediate relevance with Chase on bye. Eric faces a much heavier vacancy list: Joe Burrow, Jahmyr Gibbs, Jameson Williams and Chase Brown all have Week 6 off. Gibbs just delivered **32.70**, the second-highest player score in The League. That is a substantial contribution to lose while trying to catch fourth place.
 
@@ -59,11 +59,11 @@ Jaylen Warren supplied **30.80**, rushing for 101 yards and a touchdown while ca
 
 Eric finished **#3 in weekly scoring** and still lost by 91.36—a particularly expensive week to draw Rob. Jahmyr Gibbs earned his **32.70 points** with 151 rushing yards, two rushing touchdowns and 56 receiving yards. Joe Burrow contributed **24.60**, and Spencer Shrader supplied **20.00**, but Eric’s strong total was overwhelmed by the week’s top offense. **Rob moved to 5-0 (Rank #1), while Eric fell to 2-3 (Rank #5).**
 
-### Amon Another level  (187.84) vs Early and out of hope (170.10)
+### Amon Another level  (188.84) vs Early and out of hope (170.10)
 
-**Devin’s supporting points carry a 17.74-point win over Dave.**
+**Devin’s supporting points carry an 18.74-point win over Dave.**
 
-Devin defeated Dave **187.84 to 170.10**, getting enough production across his lineup to overcome Dave’s bigger individual performances. Aaron Rodgers led Devin with **22.00 points**, throwing for 235 yards and three touchdowns without an interception. Mike Evans supplied **19.30** and Jaxon Smith-Njigba **17.80**; both topped 100 receiving yards and scored a touchdown.
+Devin defeated Dave **188.84 to 170.10**, getting enough production across his lineup to overcome Dave’s bigger individual performances. Aaron Rodgers led Devin with **22.00 points**, throwing for 235 yards and three touchdowns without an interception. Mike Evans supplied **19.30** and Jaxon Smith-Njigba **17.80**; both topped 100 receiving yards and scored a touchdown.
 
 Dave had the matchup’s leading scorer in Josh Allen, whose **30.50 points** included 121 rushing yards and a rushing touchdown. Matthew Stafford added **27.32**, and Christian Watson delivered **26.30** behind 143 receiving yards and two touchdowns. The thinner returns elsewhere proved costly: Alvin Kamara scored **0.60**, T.J. Hockenson **0.70**, and Romeo Doubs **1.60**. Devin found useful separation in Will Reichard’s **15.00** and the Jets defense’s **17.00**, with Aaron Jones adding **15.70**.
 
@@ -83,9 +83,9 @@ These were the week’s **#5 and #6 scores** in the eight-team league, enough fo
 | Rank | Team | Owner | W-L-T | Streak | PF | PA |
 |---:|---|---|:---:|:---:|---:|---:|
 | 1 | Unstoppable Farce | Rob | 5-0-0 | W5 | 1099.60 | 838.90 |
-| 2 | Amon Another level  | Devin | 4-1-0 | W3 | 1008.62 | 810.10 |
+| 2 | Amon Another level  | Devin | 4-1-0 | W3 | 1009.62 | 810.10 |
 | 3 | Tri-Lams | Brian | 4-1-0 | W2 | 929.32 | 783.66 |
-| 4 | Early and out of hope | Dave | 3-2-0 | L2 | 882.72 | 871.22 |
+| 4 | Early and out of hope | Dave | 3-2-0 | L2 | 882.72 | 872.22 |
 | 5 | Boutte on Sunday | Eric | 2-3-0 | L1 | 874.54 | 973.80 |
 | 6 | Broken leg broken team | Michael | 1-4-0 | W1 | 845.56 | 919.06 |
 | 7 | Von  | Travon | 1-4-0 | L3 | 810.00 | 929.80 |
@@ -96,7 +96,7 @@ These were the week’s **#5 and #6 scores** in the eight-team league, enough fo
 | # | Move | Team | Owner | Power | Last-3 PF |
 |---:|:---:|---|---|---:|---:|
 | 1 | — | Unstoppable Farce | Rob | 100.0 | 233.08 |
-| 2 | — | Amon Another level  | Devin | 88.8 | 204.89 |
+| 2 | — | Amon Another level  | Devin | 88.8 | 205.22 |
 | 3 | — | Tri-Lams | Brian | 82.1 | 183.27 |
 | 4 | — | Early and out of hope | Dave | 74.8 | 168.49 |
 | 5 | — | Boutte on Sunday | Eric | 74.6 | 193.43 |
