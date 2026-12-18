@@ -1,0 +1,321 @@
+---
+import Bulletin from '../layouts/Bulletin.astro';
+import QuarterPlayerTable from '../components/QuarterPlayerTable.astro';
+import { CURRENT_EDITION, THIRD_QUARTER, pts } from '../lib/league';
+
+const quarter = THIRD_QUARTER;
+const edition = CURRENT_EDITION?.season === quarter?.season ? CURRENT_EDITION : null;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const weeks = quarter
+  ? Array.from({ length: quarter.through_week - quarter.start_week + 1 }, (_, index) => quarter.start_week + index)
+  : [];
+const totals = quarter?.team_position_reports.find((report) => report.position === 'TOTAL');
+const record = (rosterId: number) => {
+  let wins = 0;
+  let losses = 0;
+  let ties = 0;
+  for (const week of edition?.weeks ?? []) {
+    if (week.week < (quarter?.start_week ?? 9) || week.week > (quarter?.through_week ?? 12)) continue;
+    for (const game of week.games) {
+      const side = game.home.franchise_id === rosterId ? game.home
+        : game.away.franchise_id === rosterId ? game.away : null;
+      if (!side) continue;
+      const opponent = side === game.home ? game.away : game.home;
+      if (side.points > opponent.points) wins++;
+      else if (side.points < opponent.points) losses++;
+      else ties++;
+    }
+  }
+  return { wins, losses, ties, label: `${wins}-${losses}${ties ? `-${ties}` : ''}` };
+};
+const teamRows = totals?.rankings.map((team) => {
+  const weeklyPoints = team.weekly_points.slice(0, weeks.length);
+  const bestPoints = Math.max(...weeklyPoints);
+  return {
+    team,
+    record: record(team.roster_id),
+    bestPoints,
+    bestWeek: weeks[weeklyPoints.indexOf(bestPoints)],
+  };
+}).sort((a, b) => a.team.rank - b.team.rank) ?? [];
+const spotlights = teamRows.slice(0, 3);
+const recordValue = (row: typeof teamRows[number]) => row.record.wins + row.record.ties / 2;
+const bestRecordValue = Math.max(0, ...teamRows.map(recordValue));
+const bestRecordTeams = teamRows.filter((row) => recordValue(row) === bestRecordValue);
+const weekly = quarter?.weekly_totals.map((week, index) => {
+  const scores = totals?.rankings.map((team) => ({ ...team, points: team.weekly_points[index] }))
+    .sort((a, b) => b.points - a.points) ?? [];
+  return {
+    week: week.week,
+    average: scores.reduce((sum, team) => sum + team.points, 0) / Math.max(scores.length, 1),
+    high: scores[0],
+    low: scores.at(-1),
+    player: week.leaders.slice().sort((a, b) => b.points - a.points)[0],
+  };
+}) ?? [];
+const markCount = quarter?.mark_groups.reduce((sum, group) => sum + group.marks.length, 0) ?? 0;
+const captured = edition ? new Date(edition.captured_at).toLocaleString('en-US', {
+  timeZone: 'America/New_York', dateStyle: 'medium', timeStyle: 'short',
+}) : null;
+---
+
+<Bulletin
+  title="Third Quarter Report — The League"
+  slug={`The file · ${quarter?.season ?? 'Current season'} · Weeks 9–12`}
+  description="Weeks 9–12 on their own: Q3 team spotlights, custom-scored player rankings, weekly scoring and lineup findings."
+>
+  {!quarter ? (
+    <section class="sheet band">
+      <h1>Third Quarter Report</h1>
+      <p>The Weeks 9–12 report will appear after Week 9 results are included in a weekly edition.</p>
+    </section>
+  ) : (
+    <>
+      <header class="sheet hero">
+        <div>
+          <p class="slug">{quarter.status === 'complete' ? 'Third quarter closed' : `Third quarter · through Week ${quarter.through_week}`}</p>
+          <h1>Four weeks.<br /><span>Eight teams on the record.</span></h1>
+          <p class="dek">
+            This report resets at Week 9. Every ranking, score and record below uses Weeks
+            <strong> {quarter.start_week}–{quarter.through_week}</strong> only.
+          </p>
+          <nav class="jump slug" aria-label="Report sections">
+            <a href="#weekly">Weekly pulse</a>
+            <a href="#teams">Team spotlights</a>
+            <a href="#players">Players</a>
+            <a href="#findings">Quarter marks</a>
+          </nav>
+        </div>
+        {quarter.overall_leaders[0] && (
+          <aside class="leader" aria-label="Third quarter scoring leader">
+            <p class="slug">Q3 scoring leader</p>
+            <strong class="leader__number">{pts(quarter.overall_leaders[0].total_points)}</strong>
+            <h2>{quarter.overall_leaders[0].player_name}</h2>
+            <p class="slug">{quarter.overall_leaders[0].position} · {quarter.overall_leaders[0].team ?? 'FA'}</p>
+            <p>Weeks {quarter.start_week}–{quarter.through_week} only</p>
+          </aside>
+        )}
+      </header>
+
+      <section class="sheet band" id="weekly" aria-labelledby="weekly-title">
+        <div class="section-head">
+          <div><p class="slug">The weekly pulse</p><h2 id="weekly-title">Four weeks, four fresh scoreboards</h2></div>
+          <p>Each average, team high and player high comes from that week inside Q3.</p>
+        </div>
+        <div class="weekly-grid">
+          {weekly.map((week) => (
+            <article>
+              <h3>Week {week.week}</h3>
+              <p class="weekly-number">{pts(week.average)}</p>
+              <p class="slug">Team average</p>
+              <dl>
+                <div><dt>Team high</dt><dd>{week.high?.owner_name} · <strong>{pts(week.high?.points)}</strong></dd></div>
+                <div><dt>Team low</dt><dd>{week.low?.owner_name} · <strong>{pts(week.low?.points)}</strong></dd></div>
+                <div><dt>Player high</dt><dd>{week.player?.player_name} · <strong>{pts(week.player?.points)}</strong></dd></div>
+              </dl>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="sheet band" id="teams" aria-labelledby="teams-title">
+        <div class="section-head">
+          <div><p class="slug">Q3 team ledger</p><h2 id="teams-title">The teams that showed up</h2></div>
+          <p>Spotlights are based on points scored in Weeks 9–12. The record callout is also limited to those four matchups.</p>
+        </div>
+        <div class="spotlights">
+          {spotlights.map(({ team, record: teamRecord, bestPoints, bestWeek }) => (
+            <article class="spotlight">
+              <p class="slug">Q3 scoring rank {team.rank}</p>
+              <h3><a href={`${base}/franchises/${team.roster_id}`}>{team.team_name}</a></h3>
+              <p class="slug">{team.owner_name}</p>
+              <p class="spotlight__points">{pts(team.total_points)} <span>Q3 points</span></p>
+              <p>{teamRecord.label} · {pts(team.points_per_week)} per week</p>
+              <p class="slug">Best week: {pts(bestPoints)} in Week {bestWeek}</p>
+            </article>
+          ))}
+        </div>
+        {bestRecordTeams.length > 0 && (
+          <p class="record-callout">
+            <strong>Best Q3 record:</strong>{' '}
+            {bestRecordTeams.map((row) => `${row.team.owner_name} (${row.record.label})`).join(' · ')}
+          </p>
+        )}
+        {totals && (
+          <div class="ledger-scroll" role="region" aria-label="Q3 team scoring table" tabindex="0">
+            <table class="ledger">
+              <caption>Official fantasy points and records · Weeks {quarter.start_week}–{quarter.through_week} only</caption>
+              <thead>
+                <tr>
+                  <th scope="col" class="num">Rank</th><th scope="col">Team / owner</th>
+                  {weeks.map((week) => <th scope="col" class="num">W{week}</th>)}
+                  <th scope="col" class="num">Q3 total</th><th scope="col" class="num">Per week</th><th scope="col">Q3 record</th>
+                </tr>
+              </thead>
+              <tbody>
+                {teamRows.map(({ team, record: teamRecord }) => (
+                  <tr>
+                    <td class="num">{team.rank}</td>
+                    <th scope="row"><a href={`${base}/franchises/${team.roster_id}`}>{team.team_name}</a><small>{team.owner_name}</small></th>
+                    {team.weekly_points.slice(0, weeks.length).map((points) => <td class="num">{pts(points)}</td>)}
+                    <td class="num total">{pts(team.total_points)}</td>
+                    <td class="num">{pts(team.points_per_week)}</td>
+                    <td>{teamRecord.label}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+
+      <section class="sheet band" aria-labelledby="dozen-title">
+        <div class="section-head">
+          <div><p class="slug">Across every position</p><h2 id="dozen-title">The Q3 dozen</h2></div>
+          <p>Top twelve players by custom-scored points in Weeks {quarter.start_week}–{quarter.through_week}.</p>
+        </div>
+        <ol class="dozen">
+          {quarter.overall_leaders.map((player, index) => (
+            <li>
+              <span class="slug">{String(index + 1).padStart(2, '0')}</span>
+              <span><strong>{player.player_name}</strong><small>{player.position}{player.rank} · {player.team ?? 'FA'}</small></span>
+              <strong>{pts(player.total_points)}</strong>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="sheet band" id="players" aria-labelledby="players-title">
+        <div class="section-head">
+          <div><p class="slug">The full field</p><h2 id="players-title">Position by position</h2></div>
+          <p>Each table is ranked on Q3 points. The calendar-week average includes byes and missed games.</p>
+        </div>
+        {quarter.position_reports.map((report) => (
+          <section class="position" aria-labelledby={`position-${report.position}`}>
+            <div class="position-head">
+              <h3 id={`position-${report.position}`}>{report.position} · {report.player_count} scorers</h3>
+              <p class="slug">Top-ten average: {pts(report.top_ten_average)}</p>
+            </div>
+            <QuarterPlayerTable
+              players={report.rankings.slice(0, 10)}
+              weeks={weeks}
+              caption={`${report.position} leaders · Weeks ${quarter.start_week}–${quarter.through_week}`}
+            />
+            {report.rankings.length > 10 && (
+              <details>
+                <summary>Show ranks 11–{report.rankings.length}</summary>
+                <QuarterPlayerTable
+                  players={report.rankings.slice(10)}
+                  weeks={weeks}
+                  caption={`${report.position} ranks 11–${report.rankings.length} · Weeks ${quarter.start_week}–${quarter.through_week}`}
+                />
+              </details>
+            )}
+          </section>
+        ))}
+      </section>
+
+      <section class="sheet band" id="findings" aria-labelledby="findings-title">
+        <div class="section-head">
+          <div><p class="slug">{markCount} findings · Q3 only</p><h2 id="findings-title">The numbers have receipts</h2></div>
+          <p>Player scoring, team positions, lineup choices and schedule luck, all drawn from the same four-week window.</p>
+        </div>
+        <div class="findings">
+          {quarter.mark_groups.map((group) => (
+            <section aria-label={`${group.group} findings`}>
+              <h3 class="ruled">{group.group}</h3>
+              {group.marks.map((mark) => (
+                <article>
+                  <p class="slug">{mark.label}</p>
+                  <h4>{mark.subject}</h4>
+                  <p class="mark-value">{mark.display_value}</p>
+                  <p>{mark.detail}</p>
+                </article>
+              ))}
+            </section>
+          ))}
+        </div>
+      </section>
+
+      <section class="sheet band methodology" aria-labelledby="method-title">
+        <p class="slug">Show the work</p>
+        <h2 id="method-title">Scope and scoring</h2>
+        <ul>
+          <li>Every leaderboard, spotlight, average, record and finding on this page is restricted to Weeks {quarter.start_week}–{quarter.through_week}. No Q1, Q2 or season-to-date totals are included.</li>
+          <li>QB, RB, WR, TE and K scores use <a href="https://github.com/nflverse/nflverse-data/releases/tag/stats_player">nflverse regular-season stat lines</a>, recalculated with the captured league scoring settings. Players are not restricted to fantasy rosters.</li>
+          <li>Team totals, historical starters, bench points and rostered DEF scores come from the <a href={`${base}/${quarter.season}/week-${String(edition?.completed_week ?? quarter.through_week).padStart(2, '0')}`}>captured weekly edition</a>, filed {captured} Eastern. Its other weeks are excluded from these calculations.</li>
+          <li>Byes and absent stat lines count as zero. Team records count only the Q3 matchups shown above; the “per week” figure divides by {weeks.length} completed calendar weeks.</li>
+          <li>Lineup findings are hindsight: the highest-scoring eligible combination of that week’s roster under the league’s position and flex slots.</li>
+        </ul>
+        <details>
+          <summary>Captured scoring settings ({quarter.scoring_rules.length} nonzero rules)</summary>
+          <div class="ledger-scroll" role="region" aria-label="League scoring settings" tabindex="0">
+            <table class="ledger">
+              <caption>Rules used to score the Q3 NFL player field</caption>
+              <thead><tr><th scope="col">Rule</th><th scope="col" class="num">Points per unit</th></tr></thead>
+              <tbody>{quarter.scoring_rules.map((rule) => <tr><th scope="row">{rule.key}</th><td class="num">{rule.points_per_unit}</td></tr>)}</tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+    </>
+  )}
+</Bulletin>
+
+<style>
+  .band { padding-block: clamp(2.5rem, 6vw, 4rem); border-bottom: 1px solid var(--rule-strong); min-width: 0; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(15rem, 0.8fr); gap: 3rem; padding-block: clamp(3rem, 7vw, 5rem); border-bottom: 3px double var(--rule-strong); }
+  h1 { font-size: clamp(2.3rem, 5vw, 4.5rem); line-height: 1.08; letter-spacing: -0.035em; margin-block: 1rem 1.5rem; }
+  h1 span { color: var(--violet); }
+  h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.2; margin-block: 0.5rem 1rem; }
+  h3 { font-size: 1.25rem; margin-block: 1.2rem; }
+  h4 { font-size: 1.2rem; line-height: 1.3; margin-block: 0.5rem; }
+  .dek { font-size: 1.16rem; max-width: 55ch; }
+  .jump { display: flex; flex-wrap: wrap; gap: 0.7rem 1.2rem; margin-top: 1.8rem; }
+  .leader { border-left: 2px solid var(--rule-strong); padding-left: 2rem; align-self: center; min-width: 0; }
+  .leader__number { display: block; font-size: clamp(2.6rem, 5vw, 4.5rem); line-height: 1.1; color: var(--stamp); }
+  .leader h2 { font-size: 1.5rem; }
+  .leader > p:last-child { color: var(--ink-quiet); font-size: 0.85rem; }
+  .section-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; margin-bottom: 1.5rem; }
+  .section-head > p { align-self: end; color: var(--ink-quiet); margin: 0; }
+  .weekly-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
+  .weekly-grid article { border-top: 2px solid var(--rule-strong); min-width: 0; }
+  .weekly-number { font-size: 2rem; font-weight: 700; line-height: 1; margin-block: 1rem 0.5rem; }
+  dl { margin-bottom: 0; }
+  dl > div { padding-block: 0.65rem; border-top: 1px solid var(--rule); }
+  dt { color: var(--ink-quiet); font-size: 0.8rem; }
+  dd { margin: 0; font-size: 0.92rem; }
+  .spotlights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-block: 2rem; }
+  .spotlight { border-top: 2px solid var(--stamp); padding: 1rem 1.2rem 1.3rem; background: color-mix(in srgb, var(--ground) 88%, var(--violet)); min-width: 0; }
+  .spotlight h3 { margin-block: 0.7rem 0.2rem; }
+  .spotlight__points { font-size: 1.8rem; font-weight: 700; margin-block: 1rem 0.4rem; }
+  .spotlight__points span { display: block; font-size: 0.8rem; font-weight: 400; color: var(--ink-quiet); }
+  .spotlight > p:last-child { color: var(--ink-quiet); }
+  .record-callout { border-left: 3px solid var(--violet); padding: 0.75rem 1rem; margin-block: 1.5rem; }
+  .ledger th small, .dozen small { display: block; color: var(--ink-quiet); font-weight: 400; font-size: 0.8rem; }
+  .ledger .total { font-weight: 700; }
+  .dozen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2rem; padding: 0; margin: 0; list-style: none; }
+  .dozen li { display: grid; grid-template-columns: 2ch minmax(0, 1fr) auto; gap: 0.8rem; align-items: baseline; padding-block: 1rem; border-top: 1px solid var(--rule); }
+  .position { padding-block: 0.75rem 1.5rem; }
+  .position-head { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; flex-wrap: wrap; }
+  details { margin-top: 1.3rem; }
+  summary { cursor: pointer; color: var(--violet); padding-block: 0.6rem; }
+  .findings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 3rem; }
+  .findings article { border-bottom: 1px solid var(--rule); padding-block: 1rem; }
+  .findings article > p:last-child { color: var(--ink-quiet); font-size: 0.9rem; }
+  .mark-value { color: var(--stamp); font-weight: 700; font-size: 1.8rem; line-height: 1.2; margin-block: 0.7rem; }
+  .methodology { font-size: 0.92rem; color: var(--ink-quiet); }
+  .methodology li + li { margin-top: 0.8rem; }
+  @media (max-width: 1100px) {
+    .weekly-grid, .dozen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 700px) {
+    .hero, .section-head, .findings { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+    .hero { padding-block: 2.2rem; }
+    .leader { padding-left: 1.2rem; }
+    .spotlights, .dozen { grid-template-columns: minmax(0, 1fr); }
+    .weekly-grid { gap: 1.2rem; }
+    .weekly-number { font-size: 1.6rem; }
+  }
+  @media (max-width: 370px) { .weekly-grid { grid-template-columns: minmax(0, 1fr); } }
+</style>

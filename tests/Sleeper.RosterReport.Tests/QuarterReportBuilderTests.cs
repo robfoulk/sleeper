@@ -46,6 +46,44 @@ public class QuarterReportBuilderTests
     }
 
     [Fact]
+    public void ThirdQuarterUsesOnlyWeeksNineThroughTwelve()
+    {
+        var stats = new[]
+        {
+            Line("q3", "Quarterback", "QB", 8, 9999),
+            Line("q3", "Quarterback", "QB", 9, 250),
+            Line("q3", "Quarterback", "QB", 10, 500),
+            Line("q3", "Quarterback", "QB", 11, 750),
+            Line("q3", "Quarterback", "QB", 12, 1000),
+            Line("q3", "Quarterback", "QB", 13, 9999),
+            Line("outside", "Outside Quarter", "QB", 8, 10000),
+            Line("outside", "Outside Quarter", "QB", 13, 10000)
+        };
+        var teams = new[]
+        {
+            new QuarterTeamWeekScore(1, "A", "Team A", "TOTAL", 8, 999m, 1),
+            new QuarterTeamWeekScore(1, "A", "Team A", "TOTAL", 9, 100m, 1),
+            new QuarterTeamWeekScore(1, "A", "Team A", "TOTAL", 12, 80m, 1),
+            new QuarterTeamWeekScore(1, "A", "Team A", "TOTAL", 13, 999m, 1),
+            new QuarterTeamWeekScore(2, "B", "Team B", "TOTAL", 9, 90m, 1),
+            new QuarterTeamWeekScore(2, "B", "Team B", "TOTAL", 12, 95m, 1)
+        };
+
+        var report = QuarterReportBuilder.Build(2026, 13, Scoring, stats, [], teams, [], 9, 12);
+
+        report.Status.Should().Be("complete");
+        report.WeeklyTotals.Select(week => week.Week).Should().Equal(9, 10, 11, 12);
+        var leader = report.PositionReports.Single().Leader!;
+        leader.PlayerName.Should().Be("Quarterback");
+        leader.TotalPoints.Should().Be(100m);
+        leader.WeeklyPoints.Should().Equal(10m, 20m, 30m, 40m);
+        leader.BestWeek.Should().Be(12);
+        var teamRanks = report.TeamPositionReports.Single().Rankings;
+        teamRanks.Select(team => team.TotalPoints).Should().Equal(185m, 180m);
+        teamRanks[1].WeeklyPoints.Should().Equal(100m, 0m, 0m, 80m);
+    }
+
+    [Fact]
     public void PartialSecondQuarterAveragesOnlyCompletedWeeksAndPreservesNegativeScores()
     {
         var defenses = new[]

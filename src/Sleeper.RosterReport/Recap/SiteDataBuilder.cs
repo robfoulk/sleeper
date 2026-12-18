@@ -95,6 +95,9 @@ internal static class SiteDataBuilder
         var secondQuarter = currentEdition is { } secondCurrent
             ? await BuildQuarterAsync(nflData, root, secondCurrent, 5, 8)
             : null;
+        var thirdQuarter = currentEdition is { } thirdCurrent
+            ? await BuildQuarterAsync(nflData, root, thirdCurrent, 9, 12)
+            : null;
 
         var doc = new
         {
@@ -103,6 +106,7 @@ internal static class SiteDataBuilder
             current_edition = publicEdition,
             first_quarter = firstQuarter,
             second_quarter = secondQuarter,
+            third_quarter = thirdQuarter,
             seasons = seasons.Select(BuildSeason).ToList(),
             franchises,
             owners,

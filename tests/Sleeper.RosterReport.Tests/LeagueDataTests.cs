@@ -359,4 +359,50 @@ public class LeagueDataTests
         SiteDataBuilder.LoadFiledQuarterReport(Path.Combine(RecapPaths.WorkspaceRoot, "recaps"),
             first.GetProperty("season").GetInt32(), 1, 4).Should().NotBeNull();
     }
+
+    [Fact]
+    public void ThirdQuarterContainsOnlyWeeksNineThroughTwelveAndReconcilesTeamScores()
+    {
+        var root = Load();
+        var edition = root.GetProperty("current_edition");
+        var completedWeek = edition.GetProperty("completed_week").GetInt32();
+        if (completedWeek < 9)
+        {
+            root.TryGetProperty("third_quarter", out _).Should().BeFalse();
+            return;
+        }
+
+        var quarter = root.GetProperty("third_quarter");
+        var throughWeek = Math.Min(12, completedWeek);
+        quarter.GetProperty("start_week").GetInt32().Should().Be(9);
+        quarter.GetProperty("end_week").GetInt32().Should().Be(12);
+        quarter.GetProperty("through_week").GetInt32().Should().Be(throughWeek);
+        quarter.GetProperty("weekly_totals").EnumerateArray().Select(week => week.GetProperty("week").GetInt32())
+            .Should().Equal(Enumerable.Range(9, throughWeek - 8));
+
+        var weeks = edition.GetProperty("weeks").EnumerateArray()
+            .Where(week => week.GetProperty("week").GetInt32() >= 9
+                && week.GetProperty("week").GetInt32() <= throughWeek)
+            .ToList();
+        var totalReport = quarter.GetProperty("team_position_reports").EnumerateArray()
+            .Single(report => report.GetProperty("position").GetString() == "TOTAL");
+        foreach (var team in totalReport.GetProperty("rankings").EnumerateArray())
+        {
+            var rosterId = team.GetProperty("roster_id").GetInt32();
+            var expected = weeks.Select(week =>
+            {
+                var side = week.GetProperty("games").EnumerateArray()
+                    .SelectMany(game => new[] { game.GetProperty("home"), game.GetProperty("away") })
+                    .Single(entry => entry.GetProperty("franchise_id").GetInt32() == rosterId);
+                return side.GetProperty("points").GetDecimal();
+            }).ToList();
+            var actual = team.GetProperty("weekly_points").EnumerateArray()
+                .Select(point => point.GetDecimal()).ToList();
+
+            actual.Should().HaveCount(4);
+            actual.Take(expected.Count).Should().Equal(expected);
+            actual.Skip(expected.Count).Should().OnlyContain(points => points == 0m);
+            team.GetProperty("total_points").GetDecimal().Should().Be(expected.Sum());
+        }
+    }
 }
