@@ -131,6 +131,16 @@ $users = Get-SleeperJson "league/$LeagueId/users"
 $rosters = Get-SleeperJson "league/$LeagueId/rosters"
 $players = Get-SleeperJson 'players/nfl'
 $nextMatchups = Get-SleeperJson "league/$LeagueId/matchups/$($Week + 1)"
+$bracketMatchups = @()
+$isPlayoffOpener = ($Week + 1) -eq [int]$league.settings.playoff_week_start
+if ($isPlayoffOpener) {
+    $winnersBracket = Get-SleeperJson "league/$LeagueId/winners_bracket"
+    $losersBracket = Get-SleeperJson "league/$LeagueId/losers_bracket"
+    $bracketMatchups = @(
+        @($winnersBracket | Where-Object { [int]$_.r -eq 1 })
+        @($losersBracket | Where-Object { [int]$_.r -eq 1 })
+    )
+}
 $export = Get-Content (Join-Path $seasonPath 'export.json') -Raw | ConvertFrom-Json -AsHashtable
 $names = Get-Content (Join-Path $seasonPath 'team-name-history.json') -Raw | ConvertFrom-Json -AsHashtable
 $ownerMap = @{}
@@ -220,9 +230,23 @@ for ($weekNumber = 1; $weekNumber -le $Week; $weekNumber++) {
 }
 
 $upcoming = @()
-foreach ($pair in ($nextMatchups | Group-Object { $_.matchup_id })) {
-    if ($pair.Group.Count -ne 2 -or [string]::IsNullOrEmpty($pair.Name)) { throw 'Incomplete upcoming pairing.' }
-    $upcoming += [ordered]@{ home_id = [int]$pair.Group[0].roster_id; away_id = [int]$pair.Group[1].roster_id }
+if ($isPlayoffOpener) {
+    $bracketRosterIds = @($bracketMatchups | ForEach-Object { @($_.t1, $_.t2) })
+    if ($bracketMatchups.Count -ne [int]$league.settings.num_teams / 2 -or
+        $bracketRosterIds.Count -ne [int]$league.settings.num_teams -or
+        @($bracketRosterIds | Select-Object -Unique).Count -ne $bracketRosterIds.Count -or
+        @($bracketRosterIds | Where-Object { $null -eq $_ }).Count -gt 0) {
+        throw 'Playoff and consolation brackets do not define every opening-week pairing.'
+    }
+    foreach ($pair in ($bracketMatchups | Sort-Object { [int]$_.m })) {
+        $upcoming += [ordered]@{ home_id = [int]$pair.t1; away_id = [int]$pair.t2 }
+    }
+}
+else {
+    foreach ($pair in ($nextMatchups | Group-Object { $_.matchup_id })) {
+        if ($pair.Group.Count -ne 2 -or [string]::IsNullOrEmpty($pair.Name)) { throw 'Incomplete upcoming pairing.' }
+        $upcoming += [ordered]@{ home_id = [int]$pair.Group[0].roster_id; away_id = [int]$pair.Group[1].roster_id }
+    }
 }
 
 $transactions = @()

@@ -39,7 +39,11 @@ const upcoming = edition.upcoming.slice().sort((first, second) =>
       <p class="slug">{preview ? 'The next argument' : 'The final word'}</p>
       <h1>{preview ? <a href={`${base}/${articleSlug(preview.path)}/`}>{shortTitle(preview.title)}</a> : recap ? <a href={`${base}/${articleSlug(recap.path)}/`}>{shortTitle(recap.title)}</a> : `Week ${edition.completed_week} final`}</h1>
       <p class="dek">{scored[0].owner_name} set the pace at <strong>{pts(scored[0].points)}</strong>.
-        {' '}{preview ? 'The scores are final. The next lineup is a different story.' : `The Week ${edition.completed_week} results and their consequences are in the recap.`}</p>
+        {' '}{preview
+          ? edition.next_week === 16
+            ? 'Week 16 opens the playoff and consolation brackets.'
+            : `Week ${edition.next_week} matchups are set.`
+          : `The Week ${edition.completed_week} results and their consequences are in the recap.`}</p>
       <nav class="edition__links" aria-label="This week's articles">
         {recap && <a href={`${base}/${articleSlug(recap.path)}/`}>Week {edition.completed_week} final recap</a>}
         {preview && <a href={`${base}/${articleSlug(preview.path)}/`}>Week {edition.next_week} preview</a>}

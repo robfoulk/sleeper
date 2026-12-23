@@ -1,0 +1,296 @@
+---
+interface Matchup {
+  first: string;
+  second: string;
+}
+
+interface Props {
+  playoffSemifinals: Matchup[];
+  consolationSemifinals: Matchup[];
+}
+
+const { playoffSemifinals, consolationSemifinals } = Astro.props;
+const brackets = [
+  {
+    title: 'Playoffs',
+    semifinalists: playoffSemifinals,
+    destination: 'Championship',
+    winnerNote: 'Semifinal winners meet for the league title.',
+    thirdPlaceNote: 'Semifinal losers meet for third place.',
+  },
+  {
+    title: 'Consolation',
+    semifinalists: consolationSemifinals,
+    destination: 'First-pick final',
+    winnerNote: 'Winner earns the first overall pick.',
+    finalConsequence: 'Final loser forfeits one keeper slot.',
+    thirdPlaceNote: 'Semifinal losers meet for third place.',
+  },
+];
+---
+
+<section class="bracket" aria-labelledby="bracket-title">
+  <header class="bracket__header">
+    <div>
+      <p class="bracket__kicker">Week 16 → Week 17</p>
+      <h2 id="bracket-title">The bracket</h2>
+    </div>
+    <p class="bracket__summary">Four semifinals. Week 17 settles a title and the first pick.</p>
+  </header>
+
+  {brackets.map((bracket) => (
+    <section class="bracket__field" aria-labelledby={`bracket-${bracket.title.toLowerCase()}-title`}>
+      <header class="bracket__field-header">
+        <h3 id={`bracket-${bracket.title.toLowerCase()}-title`}>{bracket.title}</h3>
+        <span class="bracket__field-rule">{bracket.destination}</span>
+      </header>
+
+      <div class="bracket__tree">
+        <div class="bracket__round">
+          <h4 class="bracket__round-title">Week 16 · Semifinals</h4>
+          <ol class="bracket__matchups">
+            {bracket.semifinalists.map((matchup, index) => (
+              <li class="bracket__matchup">
+                <span class="bracket__match-number">Game {index + 1}</span>
+                <span class="bracket__team">{matchup.first}</span>
+                <span class="bracket__versus">vs.</span>
+                <span class="bracket__team">{matchup.second}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div class="bracket__routes" aria-hidden="true">
+          <span class="bracket__route">Winners <span>→</span></span>
+          <span class="bracket__route">Losers <span>→</span></span>
+        </div>
+
+        <div class="bracket__round">
+          <h4 class="bracket__round-title">Week 17</h4>
+          <div class="bracket__outcomes">
+            <article class="bracket__outcome">
+              <h5>{bracket.destination}</h5>
+              <p>{bracket.winnerNote}</p>
+              {bracket.finalConsequence && <p class="bracket__consequence">{bracket.finalConsequence}</p>}
+            </article>
+            <article class="bracket__outcome bracket__outcome--third">
+              <h5>Third place</h5>
+              <p>{bracket.thirdPlaceNote}</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  ))}
+</section>
+
+<style>
+  .bracket {
+    margin: 1.5rem 0 2.5rem;
+    border-top: 2px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .bracket__header,
+  .bracket__field-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+  }
+
+  .bracket__header {
+    padding: 1.1rem 0 0.9rem;
+  }
+
+  .bracket__kicker,
+  .bracket__field-rule,
+  .bracket__round-title,
+  .bracket__match-number {
+    color: var(--ink-faint);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .bracket__kicker {
+    margin: 0 0 0.35rem;
+  }
+
+  .bracket__header h2 {
+    font-size: clamp(1.25rem, 3vw, 1.65rem);
+  }
+
+  .bracket__summary {
+    max-width: 24ch;
+    margin: 0;
+    color: var(--ink-quiet);
+    font-size: 0.82rem;
+    text-align: right;
+  }
+
+  .bracket__field {
+    padding: 1rem 0 1.3rem;
+    border-top: 1px dotted var(--rule-strong);
+  }
+
+  .bracket__field-header {
+    margin-bottom: 0.8rem;
+  }
+
+  .bracket__field-header h3 {
+    font-size: 1.1rem;
+  }
+
+  .bracket__field-rule {
+    color: var(--violet);
+    text-align: right;
+  }
+
+  .bracket__tree {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 5.2rem minmax(0, 1fr);
+    gap: 0.6rem;
+    align-items: stretch;
+  }
+
+  .bracket__round {
+    min-width: 0;
+  }
+
+  .bracket__round-title {
+    min-height: 1.65rem;
+    margin: 0 0 0.45rem;
+  }
+
+  .bracket__matchups,
+  .bracket__outcomes {
+    display: grid;
+    grid-template-rows: repeat(2, minmax(6.6rem, auto));
+    gap: 0.7rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bracket__matchup {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--rule-strong);
+    background: var(--ground-raised);
+  }
+
+  .bracket__match-number {
+    margin-bottom: 0.25rem;
+    font-size: 0.6rem;
+  }
+
+  .bracket__team {
+    overflow-wrap: anywhere;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .bracket__versus {
+    color: var(--ink-faint);
+    font-size: 0.68rem;
+    line-height: 1.35;
+  }
+
+  .bracket__routes {
+    display: grid;
+    grid-template-rows: repeat(2, minmax(6.6rem, auto));
+    gap: 0.7rem;
+    padding-top: 2.1rem;
+  }
+
+  .bracket__route {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    color: var(--violet);
+    font-size: 0.64rem;
+    letter-spacing: 0.05em;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .bracket__route span {
+    font-size: 1.2rem;
+  }
+
+  .bracket__outcome {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    padding: 0.65rem 0.75rem;
+    border-left: 2px solid var(--violet);
+    background: var(--ground-raised);
+  }
+
+  .bracket__outcome--third {
+    border-left: 1px dotted var(--rule-strong);
+  }
+
+  .bracket__outcome h5 {
+    margin: 0 0 0.35rem;
+    font-size: 0.88rem;
+    text-transform: uppercase;
+  }
+
+  .bracket__outcome p {
+    margin: 0;
+    color: var(--ink-quiet);
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+
+  .bracket__outcome .bracket__consequence {
+    margin-top: 0.3rem;
+    color: var(--stamp);
+    font-weight: 700;
+  }
+
+  @media (max-width: 40rem) {
+    .bracket__header,
+    .bracket__field-header {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .bracket__summary {
+      text-align: left;
+    }
+
+    .bracket__field-rule {
+      text-align: left;
+    }
+
+    .bracket__tree {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.35rem;
+    }
+
+    .bracket__routes {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: auto;
+      gap: 0.5rem;
+      padding: 0.1rem 0;
+    }
+
+    .bracket__route span {
+      transform: rotate(90deg);
+    }
+
+    .bracket__matchups,
+    .bracket__outcomes {
+      grid-template-rows: none;
+    }
+  }
+</style>

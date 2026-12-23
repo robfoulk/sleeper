@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Bulletin from '../../layouts/Bulletin.astro';
+import Bracket from '../../components/Bracket.astro';
 import Prose from '../../components/Prose.astro';
 import Scoreboard from '../../components/Scoreboard.astro';
 import { data, seasonOf, articleSlug, shortTitle, KIND_LABEL, articlesOf, CURRENT_EDITION } from '../../lib/league';
@@ -24,6 +25,18 @@ const indexed = data.articles.find((a) => articleSlug(a.path) === entry.id);
 const title = entry.data.title ?? indexed?.title ?? entry.id;
 const kind = entry.data.kind ?? indexed?.kind ?? 'weekly-recap';
 const week = indexed?.week;
+const week16Bracket = entry.id === '2026/week-16-preview' && kind === 'weekly-preview'
+  ? {
+      playoffSemifinals: [
+        { first: 'Rob', second: 'Michael' },
+        { first: 'Brian', second: 'Devin' },
+      ],
+      consolationSemifinals: [
+        { first: 'Eric', second: 'Travon' },
+        { first: 'Dave', second: 'Jake' },
+      ],
+    }
+  : null;
 
 const s = seasonOf(season);
 const edition = CURRENT_EDITION?.season === season ? CURRENT_EDITION : null;
@@ -46,6 +59,12 @@ const next = at >= 0 && at < siblings.length - 1 ? siblings[at + 1] : null;
     </p>
     <h1>{shortTitle(title)}</h1>
   </div>
+
+  {week16Bracket && (
+    <div class="sheet sheet--narrow">
+      <Bracket {...week16Bracket} />
+    </div>
+  )}
 
   {weekData && (
     <div class="sheet sheet--narrow scores">

@@ -8,9 +8,10 @@
 league:
   name: "The League"
   notes: |
-    Eight-team keeper league. Six-team playoff bracket plus a full
+    Eight-team keeper league. Four-team playoff bracket plus a full
     consolation bracket, so every team plays a meaningful game through the final
-    week.
+    week. The consolation-bracket winner earns the first overall pick in the
+    next draft; the loser of its final forfeits one keeper slot.
 
     Scoring is **non-PPR**: receptions are worth zero. Receiving and rushing
     yards score 0.1, passing yards 0.04, passing TDs 4, rushing and receiving
